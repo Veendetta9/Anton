@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPGRADE — Гайд по БАДах</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #0f0f0f;
+    --card: #141414;
+    --border: #1e1e1e;
+    --red: #e63030;
+    --red-glow: rgba(230,48,48,0.15);
+    --orange: #ff6b1a;
+    --white: #f0f0f0;
+    --muted: #666;
+    --green: #2dce72;
+    --blue: #3b82f6;
+    --yellow: #f5c518;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(230,48,48,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 30% at 80% 20%, rgba(255,107,26,0.07) 0%, transparent 60%);
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 15vw, 180px);
+    letter-spacing: 6px;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    margin: 40px auto 0;
+    color: #888;
+    font-size: 14px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+
+  .hero-line {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    margin: 50px auto 0;
+    opacity: 0;
+    animation: fadeUp 0.7s 1s forwards;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,8,8,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 18px 20px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: var(--white); border-bottom-color: var(--red); }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 100px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: 3px;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── INTRO CARD ── */
+  .intro-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    padding: 40px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-block::after {
+    content: 'UPGRADE';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: 8px;
+    pointer-events: none;
+  }
+
+  .intro-block h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .intro-block p {
+    color: #999;
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 680px;
+  }
+
+  /* ── SUPPLEMENT CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .card:hover {
+    border-color: var(--red);
+    transform: translateY(-2px);
+    z-index: 1;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top left, var(--red-glow), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-symbol {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+
+  .card-alt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: #888;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  /* effects list */
+  .effects {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .effects li {
+    font-size: 12px;
+    color: #bbb;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 400;
+  }
+  .effects li::before {
+    content: '→';
+    color: var(--red);
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* dosage pill */
+  .dosage-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 5px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 1px;
+  }
+  .pill.red { border-color: rgba(230,48,48,0.4); color: var(--red); background: var(--red-glow); }
+  .pill.green { border-color: rgba(45,206,114,0.4); color: var(--green); background: rgba(45,206,114,0.06); }
+  .pill.orange { border-color: rgba(255,107,26,0.4); color: var(--orange); background: rgba(255,107,26,0.06); }
+
+  .brands {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .brands span { color: #bbb; }
+
+  /* ── WARNING BLOCK ── */
+  .warning {
+    background: rgba(230,48,48,0.05);
+    border: 1px solid rgba(230,48,48,0.2);
+    border-left: 3px solid var(--red);
+    padding: 24px 28px;
+    margin: 16px 0 32px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .warning-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .warning p { font-size: 12px; color: #bbb; line-height: 1.8; }
+  .warning strong { color: var(--red); }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 32px 0;
+  }
+  .compare-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #aaa;
+    vertical-align: top;
+  }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .compare-table .good { color: var(--green); }
+  .compare-table .bad { color: var(--red); }
+  .compare-table .ok { color: var(--yellow); }
+
+  /* ── FAQ ── */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-q {
+    padding: 22px 0;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+    list-style: none;
+  }
+  .faq-q:hover { color: var(--red); }
+  .faq-q::after {
+    content: '+';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--red);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 13px;
+    color: #888;
+    font-weight: 300;
+    line-height: 1.8;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-item.open .faq-a { max-height: 400px; padding-bottom: 22px; }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 60px;
+  }
+  .conclusion::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(230,48,48,0.1), transparent);
+  }
+  .conclusion h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    letter-spacing: 4px;
+    line-height: 0.95;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .conclusion p {
+    color: #888;
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 560px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .conclusion .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 20px;
+  }
+
+  /* ── FULL-WIDTH BANNER ── */
+  .banner {
+    background: var(--red);
+    color: #fff;
+    padding: 20px 40px;
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+  }
+
+  /* ── BCAA special ── */
+  .myth-card {
+    background: rgba(230,48,48,0.06);
+    border: 1px solid rgba(230,48,48,0.25);
+    padding: 40px;
+    position: relative;
+  }
+  .myth-card .myth-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  /* ── ADAPTOGEN GRID ── */
+  .adapt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2px;
+  }
+
+  .adapt-card {
+    background: linear-gradient(135deg, #111 0%, #0d0d0d 100%);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: all 0.3s;
+  }
+  .adapt-card:hover { border-color: var(--orange); }
+  .adapt-card .adapt-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .adapt-card .adapt-origin {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .adapt-card p { font-size: 12px; color: #888; line-height: 1.7; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+  footer strong { color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Антон · Платформа Upgrade · Повний гайд</p>
+  <h1 class="hero-title">UPGRADE</h1>
+  <p class="hero-subtitle">Вітаміни · Мінерали · Амінокислоти · Адаптогени</p>
+  <p class="hero-desc">
+    Структурована система знань для тих, хто хоче більше енергії, кращого відновлення та свідомого підходу до своєї біохімії.
+  </p>
+  <div class="hero-line"></div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#minerals">Мінерали</a>
+  <a href="#vitamins">Вітаміни</a>
+  <a href="#amino">Амінокислоти</a>
+  <a href="#sport">Спорт</a>
+  <a href="#adaptogens">Адаптогени</a>
+  <a href="#testosterone">Тестостерон</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<!-- INTRO -->
+<div class="section" style="padding-bottom: 0">
+  <div class="intro-block reveal">
+    <h2>Чому БАДи?</h2>
+    <p>Сучасна їжа бідна на нутрієнти — харчова промисловість економить на якості. Тіло не отримує потрібного, і з часом це проявляється в енергії, фокусі, сні та гормональному фоні. БАДи не замінюють їжу — вони доповнюють. Це інструмент, а не панацея.</p>
+  </div>
+  <div class="warning reveal">
+    <span class="warning-icon">⚠</span>
+    <p><strong>Важливо:</strong> Ви відповідальні за своє здоров'я. Аналізуйте, прислуховуйтесь до себе, не покладайте всі надії на добавки. Все індивідуально. Даний матеріал є ознайомлювальним — не заклик до дій.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======= MINERALS ======= -->
+<section id="minerals" class="section">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Мінерали</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="reveal" style="color:#888; font-size:13px; margin-bottom:48px; max-width:600px;">
+    Неорганічні речовини, що беруть участь у сотнях процесів: від формування кісток до синтезу білків і передачі імпульсів у мозку.
+  </p>
+
+  <div class="cards-grid">
+
+    <!-- ZINC -->
+    <div class="card reveal">
+      <div class="card-symbol">Zn</div>
+      <div class="card-name">Цинк</div>
+      <div class="card-alt">Піколінат / Бісгліцинат</div>
+      <p class="card-desc">Один із найважливіших мікроелементів для чоловічого та жіночого здоров'я. Блокує перетворення тестостерону в естроген, підтримує імунітет і шкіру.</p>
+      <ul class="effects">
+        <li>Підвищує лібідо та стабільність настрою</li>
+        <li>Активує гормон росту та IGF-1</li>
+        <li>Сприяє синтезу колагену</li>
+        <li>Бореться з акне, прискорює загоєння ран</li>
+        <li>Потужний антиоксидант</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">Чол. до 30 мг/день</span>
+        <span class="pill">Жін. до 20 мг/день</span>
+        <span class="pill green">4 тижні → 2 відпочинок</span>
+      </div>
+      <p class="brands">Кращі форми: <span>Піколінат (61%) · Бісгліцинат (71%)</span><br>Бренди: <span>NOW · MST</span></p>
+    </div>
+
+    <!-- IRON -->
+    <div class="card reveal">
+      <div class="card-symbol">Fe</div>
+      <div class="card-name">Залізо</div>
+      <div class="card-alt">Бісгліцинат</div>
+      <p class="card-desc">Ключовий мікроелемент для крові та витривалості. 70% всього заліза — у гемоглобіні. Переміщується організмом за допомогою феритину.</p>
+      <ul class="effects">
+        <li>Транспорт кисню до тканин</li>
+        <li>Синтез еритроцитів</li>
+        <li>Підтримка мозкового тонусу</li>
+        <li>Зміцнення імунітету (лейкоцити)</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">Чол. 15 мг/день</span>
+        <span class="pill">Жін. 18 мг/день</span>
+        <span class="pill green">3 тиж → 2 відп → 2 тиж → 2 відп</span>
+      </div>
+      <p class="brands">Бренди: <span>NOW 18мг · Thorne 25мг · MST 21мг</span></p>
+    </div>
+
+    <!-- MAGNESIUM -->
+    <div class="card reveal">
+      <div class="card-symbol">Mg</div>
+      <div class="card-name">Магній</div>
+      <div class="card-alt">Бісгліцинат · Л-Треонат</div>
+      <p class="card-desc">Бере участь у 300+ реакціях організму. Прийом 300 мг може зменшити гіперактивність на 90% і покращити концентрацію на 75%.</p>
+      <ul class="effects">
+        <li>Знижує тривожність і напругу за 5 днів</li>
+        <li>Покращує глибину сну</li>
+        <li>Підтримує когнітивні функції (Л-Треонат)</li>
+        <li>Знижує м'язові судоми</li>
+        <li>Посилює дію вітаміну B6</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">Чол. 450 мг/день</span>
+        <span class="pill">Жін. 400 мг/день</span>
+        <span class="pill green">4 капс. ввечері</span>
+        <span class="pill orange">3 тижні → 2 відпочинок</span>
+      </div>
+      <p class="brands">Бренди: <span>MST Бісгліцинат+B6 · NOW Гліцинат</span></p>
+    </div>
+
+    <!-- COPPER -->
+    <div class="card reveal">
+      <div class="card-symbol">Cu</div>
+      <div class="card-name">Мідь</div>
+      <div class="card-alt">Гліцинат · Тільки при дефіциті</div>
+      <p class="card-desc">Один із перших мінералів, освоєних людством. Необхідна для синтезу мієліну, колагену та меланіну. Дефіцит виникає при надмірному прийомі цинку (>35 мг).</p>
+      <ul class="effects">
+        <li>Синтез мієліну нейронів (швидкість мислення)</li>
+        <li>Утворення колагену та еластину</li>
+        <li>Синтез меланіну (профілактика сивини)</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">До 1 мг/день (при дефіциті)</span>
+        <span class="pill orange">Вранці, цинк ввечері</span>
+      </div>
+      <div class="warning" style="margin:16px 0 0;">
+        <span class="warning-icon">⚠</span>
+        <p><strong>Правило:</strong> На 1 мг міді — 15 мг цинку. Спочатку перевірте кров на дефіцит! Бренди: <strong>Thorne · NOW · Solgar</strong></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ======= VITAMINS ======= -->
+<section id="vitamins" class="section">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Вітаміни</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- B4+B8 -->
+    <div class="card reveal">
+      <div class="card-symbol">B4+B8</div>
+      <div class="card-name">Холін + Інозитол</div>
+      <div class="card-alt">Синергічна пара</div>
+      <p class="card-desc">Холін будує мієлінову оболонку нейронів (швидкість мислення) і є джерелом ацетилхоліну — нейромедіатора концентрації. Інозитол синтезує серотонін.</p>
+      <ul class="effects">
+        <li>Прискорення нейронної передачі</li>
+        <li>Фокус, пам'ять (ацетилхолін)</li>
+        <li>Антидепресантна дія (серотонін)</li>
+        <li>Пружна шкіра та ріст волосся</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">500 мг холіну/день</span>
+        <span class="pill green">З першим прийомом їжі</span>
+      </div>
+      <p class="brands">Цикл: <span>1 міс → 2 тижні → 3 тижні → 2 тижні → 2 тижні → 2 тижні → 1 тиждень → 2 міс</span><br>Бренди: <span>NOW · Solgar</span></p>
+    </div>
+
+    <!-- B6 -->
+    <div class="card reveal">
+      <div class="card-symbol">B6</div>
+      <div class="card-name">Піридоксин</div>
+      <div class="card-alt">P-5-P (100% біодоступність)</div>
+      <p class="card-desc">Відкритий у 1934 році. Синтезує дофамін, серотонін, GABA та мелатонін одночасно. Захищає серце, перетворюючи токсичний гомоцистеїн на корисний цистеїн.</p>
+      <ul class="effects">
+        <li>Синтез 4 нейромедіаторів</li>
+        <li>Захист від інфаркту та інсульту</li>
+        <li>Стимуляція Т-кілерів</li>
+        <li>Використання цукру в м'язах як палива</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">P-5-P — єдина форма</span>
+        <span class="pill orange">Піридоксин: токс. &gt;100мг</span>
+      </div>
+      <p class="brands">Синергія: <span>B6 + B9 + B12 + Магній + Цинк</span></p>
+    </div>
+
+    <!-- B7 -->
+    <div class="card reveal">
+      <div class="card-symbol">B7</div>
+      <div class="card-name">Біотин</div>
+      <div class="card-alt">Вітамін молодості</div>
+      <p class="card-desc">Мікровітамін — потрібний у мікроскопічних кількостях, але регулює гени на глибинному рівні. Стимулює вироблення інсуліну і синтез колагену.</p>
+      <ul class="effects">
+        <li>Синтез колагену (пружність шкіри)</li>
+        <li>Регуляція рівня цукру в крові</li>
+        <li>Підвищення чутливості інсулінових рецепторів</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">100 мкг/день (дорослі)</span>
+        <span class="pill">25–50 мкг (до 14 років)</span>
+      </div>
+      <p class="brands">Джерела: <span>Субпродукти · Горіхи</span><br>Бренди: <span>NOW · Solgar</span></p>
+    </div>
+
+    <!-- B9 -->
+    <div class="card reveal">
+      <div class="card-symbol">B9</div>
+      <div class="card-name">Фолат</div>
+      <div class="card-alt">L-метилфолат (5-MTHF)</div>
+      <p class="card-desc">Ключовий гравець у синтезі ДНК і профілактиці вроджених патологій. Синтетична фолієва кислота може нашкодити — обирайте тільки активну форму.</p>
+      <ul class="effects">
+        <li>Поділ клітин і розвиток ембріона</li>
+        <li>Дозрівання еритроцитів разом з B12</li>
+        <li>Зниження ризику інсульту та деменції</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">500–600 мкг/день</span>
+        <span class="pill orange">Вагітні: до 800 мкг</span>
+        <span class="pill green">L-метилфолат 98% біодоступн.</span>
+      </div>
+      <p class="brands">Бренди: <span>Thorne · Jarrow Formulas · Solgar</span></p>
+    </div>
+
+    <!-- B12 -->
+    <div class="card reveal">
+      <div class="card-symbol">B12</div>
+      <div class="card-name">Кобаламін</div>
+      <div class="card-alt">Метилкобаламін (99%)</div>
+      <p class="card-desc">Єдиний вітамін, що містить кобальт. Критично важливий для ДНК і еритроцитів. Захищає мозок від деменції через синтез мієліну.</p>
+      <ul class="effects">
+        <li>Захист від деменції (мієлін)</li>
+        <li>Синтез ДНК та еритроцитів</li>
+        <li>Зниження гомоцистеїну разом з B6+B9</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">Тільки метилкобаламін</span>
+        <span class="pill orange">Ціанокобаламін: містить ціанід!</span>
+      </div>
+      <p class="brands">Тільки тваринне походження! Спіруліна — несправжній B12.<br>Бренди: <span>Jarrow Formulas</span></p>
+    </div>
+
+    <!-- Vitamin A -->
+    <div class="card reveal">
+      <div class="card-symbol">A</div>
+      <div class="card-name">Ретинол</div>
+      <div class="card-alt">Жиророзчинний</div>
+      <p class="card-desc">Основоположний для стану шкіри і зору. Будує родопсин — зоровий пігмент для бачення у темряві. Потужний антиоксидант, уповільнює старіння.</p>
+      <ul class="effects">
+        <li>Сутінковий зір (родопсин)</li>
+        <li>Чиста шкіра, проти акне</li>
+        <li>Антиоксидантний ефект</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">NOW 10 000 IU (3 мг)</span>
+        <span class="pill green">1 капс. з першим прийомом їжі</span>
+        <span class="pill orange">4 тижні → 2 відпочинок</span>
+      </div>
+      <p class="brands">Приймати з жирами (горіхи, сир, вершки)!<br>Бренди: <span>NOW</span></p>
+    </div>
+
+    <!-- Vitamin E -->
+    <div class="card reveal">
+      <div class="card-symbol">E</div>
+      <div class="card-name">Токоферол</div>
+      <div class="card-alt">D-альфа (натуральний)</div>
+      <p class="card-desc">Насправді 8 речовин (4 токофероли + 4 токотрієноли). Найактивніший — альфа-токоферол. Захищає мембрани клітин від окислення.</p>
+      <ul class="effects">
+        <li>Захищає мозок і еритроцити від радикалів</li>
+        <li>Підсилює Т-лімфоцити та антитіла</li>
+        <li>Захищає сперматозоїди від окислення</li>
+        <li>Знижує поганий холестерин (45+)</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">15–20 мг/день (22–30 МО)</span>
+        <span class="pill orange">400 МО = 2000% норми! Не брати!</span>
+      </div>
+      <p class="brands">⚠ Тільки натуральний D-альфа (100% vs 50% синтетичний)<br>Найкраще джерело: <span>жменя насіння/горіхів щодня</span></p>
+    </div>
+
+    <!-- D3 -->
+    <div class="card reveal">
+      <div class="card-symbol">D3</div>
+      <div class="card-name">Вітамін D3</div>
+      <div class="card-alt">+ K2 MK-7 обов'язково</div>
+      <p class="card-desc">Синтезується шкірою під УФ-проміннями. Взимку — майже завжди в дефіциті. Люди з низьким D хворіють частіше і довше. Підвищується після тренувань.</p>
+      <ul class="effects">
+        <li>Зміцнення кісток (кальцій + фосфор)</li>
+        <li>Підвищення статевих гормонів</li>
+        <li>Покращення настрою та серотоніну</li>
+        <li>Потужний імуномодулятор</li>
+        <li>Покращення симптомів СДУГ</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">D3 + K2 (MK-7) разом</span>
+        <span class="pill green">K2 правильно розподіляє кальцій</span>
+        <span class="pill orange">D3 + Магній = синергія</span>
+      </div>
+      <p class="brands">Бренди: <span>Nutricost · NOW · MST</span></p>
+    </div>
+
+  </div>
+
+  <!-- MULTIVITAMINS WARNING -->
+  <div style="margin-top: 48px;" class="reveal">
+    <div class="myth-card">
+      <p class="myth-title">⚠ Мультивітаміни — пастка</p>
+      <p style="color:#bbb; font-size:13px; margin-bottom:24px; max-width:720px; line-height:1.8;">
+        Існує поняття «конкуренція за засвоєння». Виробники нашпиговують комплекси компонентами, які жорстко конкурують між собою — заради гучного маркетингу, а не вашого здоров'я.
+      </p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Комплекс</th>
+            <th>Конфлікти засвоєння</th>
+            <th>Оцінка</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:#fff; font-weight:600">NOW EVE</td>
+            <td>Vit A↔B12, C↔B12, E↔B12, B3↔B12, Cu↔B5, Ca↔Zn, Zn↔Cu</td>
+            <td class="bad">Поганий</td>
+          </tr>
+          <tr>
+            <td style="color:#fff; font-weight:600">NOW ADAM</td>
+            <td>Cu↔Zn, E↔B12, C↔B12, B3↔B12, C↔Cu, Ca↔Zn, A↔B12, B5↔Cu</td>
+            <td class="bad">Поганий</td>
+          </tr>
+          <tr>
+            <td style="color:#fff; font-weight:600">OPTI-MAN</td>
+            <td>Zn↔Cu, Zn↔Ca, B12↔A/E/C, C↔Cu</td>
+            <td class="ok">Середній</td>
+          </tr>
+          <tr>
+            <td style="color:#fff; font-weight:600">Окремо</td>
+            <td>Ніяких конфліктів при правильному розклад.</td>
+            <td class="good">Найкращий</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="color:#888; font-size:12px; margin-top:16px;">💡 Купуйте вітаміни окремо та приймайте в різний час — це в рази ефективніше.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ======= AMINO ACIDS ======= -->
+<section id="amino" class="section">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Амінокислоти</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- L-Theanine -->
+    <div class="card reveal">
+      <div class="card-symbol">L-T</div>
+      <div class="card-name">Л-Тіанін</div>
+      <div class="card-alt">Зелений чай · 1949</div>
+      <p class="card-desc">Феномен нейрохімії: заспокоює ЦНС, але активізує мозок. Знижує кортизол і адреналін, підвищує швидкість обробки інформації. Особливо ефективний з кавою.</p>
+      <ul class="effects">
+        <li>Альфа-хвилі мозку → фокус без тривоги</li>
+        <li>Ацетилхолін → концентрація та пам'ять</li>
+        <li>Зниження кортизолу через 30 хвилин</li>
+        <li>Підвищення дофаміну (доведено)</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">200–250 мг</span>
+        <span class="pill green">2–3 капсули вранці</span>
+        <span class="pill orange">+ Кава = ідеальна формула</span>
+      </div>
+      <p class="brands">Бренди: <span>Nutricost · NOW</span></p>
+    </div>
+
+    <!-- Lecithin -->
+    <div class="card reveal">
+      <div class="card-symbol">PC</div>
+      <div class="card-name">Лецитин</div>
+      <div class="card-alt">Фосфоліпіди · 1845</div>
+      <p class="card-desc">Основний компонент мозку (36%) і печінки (54%). Синтезується в холін → ацетилхолін. Допомагає засвоювати жиророзчинні вітаміни A, D, E, K.</p>
+      <ul class="effects">
+        <li>Транспорт жирів, вітамінів, амінокислот</li>
+        <li>Зниження «поганого» холестерину вдвічі за 2 міс.</li>
+        <li>Приплив крові до мозку, зменшення головного болю</li>
+        <li>Антиоксидантний захист клітин</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">1 г/день</span>
+        <span class="pill green">З жирним першим прийомом їжі</span>
+        <span class="pill orange">1 міс → 1 міс відпочинок</span>
+      </div>
+      <p class="brands">Форми: <span>Соняшниковий (кращий) · Соєвий · Яєчний</span><br>Бренди: <span>NOW Sunflower Lecithin</span></p>
+    </div>
+
+    <!-- Glycine -->
+    <div class="card reveal">
+      <div class="card-symbol">Gly</div>
+      <div class="card-name">Гліцин</div>
+      <div class="card-alt">Відкритий 1820 · Безпечний</div>
+      <p class="card-desc">Заспокоює ЦНС через гліцинові рецептори. Через 1–2 год після прийому — спокій і контроль емоцій. Знижує температуру тіла, посилюючи вироблення мелатоніну.</p>
+      <ul class="effects">
+        <li>Глибший сон, менша сонливість вдень</li>
+        <li>Синтез глутатіону (головний антиоксидант)</li>
+        <li>Підвищення гормону росту і ІФР-1</li>
+        <li>Прискорення відновлення м'язів</li>
+        <li>Підвищення чутливості до інсуліну</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">2000–3000 мг</span>
+        <span class="pill green">За 1 год до сну</span>
+      </div>
+      <p class="brands">Бренди: <span>NOW Glycine 1000mg</span></p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ======= SPORT ======= -->
+<section id="sport" class="section">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Спорт</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Creatine -->
+    <div class="card reveal">
+      <div class="card-symbol">Cr</div>
+      <div class="card-name">Креатин</div>
+      <div class="card-alt">Найдослідженіша добавка у світі</div>
+      <p class="card-desc">Відкритий 1832 р. Поповнює АТФ у клітинах, дозволяючи м'язам скорочуватися на 40 секунд замість 10. Не просто для м'язів — впливає на когніцію та ЦНС.</p>
+      <ul class="effects">
+        <li>Більше сили та потужності</li>
+        <li>Щільніші та наповненіші м'язи</li>
+        <li>Мінералізація кісток</li>
+        <li>Посилення когнітивних функцій і пам'яті</li>
+        <li>Підвищення тестостерону (ДГТ)</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">5 г/день (моногідрат)</span>
+        <span class="pill green">Після тренування з їжею</span>
+        <span class="pill orange">7–10 г — тільки користь</span>
+      </div>
+      <p class="brands">Форми: <span>Моногідрат · HCl (для чутливого ШКТ)</span><br>Бренди: <span>BiotechUSA · Powerfull Progress · MST</span></p>
+    </div>
+
+    <!-- Glutamine -->
+    <div class="card reveal">
+      <div class="card-symbol">Gln</div>
+      <div class="card-name">Глютамін</div>
+      <div class="card-alt">L-Glutamine · 1883</div>
+      <p class="card-desc">Найпоширеніша амінокислота в крові та м'язах. При стресі, тренуваннях чи хворобі організм не встигає синтезувати її самостійно.</p>
+      <ul class="effects">
+        <li>Відновлення слизової кишківника</li>
+        <li>Підтримка імунних клітин (лімфоцити, макрофаги)</li>
+        <li>Зменшення болю в м'язах та катаболізму</li>
+        <li>Зниження тяги до солодкого та алкоголю</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">5 г (1 ч. ложка)</span>
+      </div>
+      <p class="brands">Бренди: <span>MST · BioTech · Optimum Nutrition</span></p>
+    </div>
+
+    <!-- Protein -->
+    <div class="card reveal">
+      <div class="card-symbol">Pro</div>
+      <div class="card-name">Протеїн</div>
+      <div class="card-alt">Сироватковий · Ізолят</div>
+      <p class="card-desc">Концентроване джерело білка для синтезу м'язів. Ріст м'язів неможливий без: силового навантаження + білка + гормонального фону + відновлення.</p>
+      <ul class="effects">
+        <li>Концентрат: 70–80% білка, бюджетний</li>
+        <li>Ізолят: 85–95%, для чутливого ШКТ</li>
+        <li>Гідроізолят: найшвидше засвоєння</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">1.6–2.2 г/кг маси тіла/день</span>
+        <span class="pill orange">Не замінюйте їжу порошком!</span>
+      </div>
+      <p class="brands">⚠ 70–100% білка з порошків → ШКТ адаптується і гірше працює з їжею<br>Бренди: <span>Optimum Nutrition Gold Standard</span></p>
+    </div>
+
+    <!-- Bromelain -->
+    <div class="card reveal">
+      <div class="card-symbol">Br</div>
+      <div class="card-name">Бромелайн</div>
+      <div class="card-alt">Фермент ананасу</div>
+      <p class="card-desc">Протеолітичний фермент із серцевини ананаса. 50+ років у медицині як протизапальний засіб і травний помічник. Актуальний при великій кількості м'яса в раціоні.</p>
+      <ul class="effects">
+        <li>Знімає запалення в суглобах та м'язах</li>
+        <li>Прибирає набряки після травм</li>
+        <li>Покращує розщеплення білка</li>
+        <li>Підтримка підшлункової залози</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">200–500 мг з їжею</span>
+      </div>
+      <p class="brands">Бренди: <span>NOW Bromelain · Nutricost</span></p>
+    </div>
+
+  </div>
+
+  <!-- BCAA Myth -->
+  <div style="margin-top: 48px" class="reveal">
+    <div class="myth-card">
+      <p class="myth-title">BCAA — марна трата грошей?</p>
+      <p style="color:#bbb; font-size:13px; margin-bottom:20px; max-width:720px; line-height:1.8;">
+        BCAA — це лише 3 амінокислоти (лейцин, ізолейцин, валін). Для синтезу м'язового білка потрібні всі 20. Незалежні дослідження останніх років показують: BCAA не збільшують м'язову масу, не покращують силу і не підвищують результативність. Навіть при великих дозах ефекту не виявлено.
+      </p>
+      <div class="dosage-row">
+        <span class="pill orange">Сироватковий протеїн вже містить BCAA + 17 інших амінокислот</span>
+        <span class="pill green">+ реальний ефект для м'язів</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ======= ADAPTOGENS ======= -->
+<section id="adaptogens" class="section">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Адаптогени</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <p class="reveal" style="color:#888; font-size:13px; margin-bottom:48px; max-width:600px;">
+    Адаптогени — речовини, що допомагають адаптуватися до стресів і фізичних навантажень без шкоди для організму. Запускають вироблення ресурсів зараз і на майбутнє.
+  </p>
+
+  <div class="adapt-grid">
+
+    <div class="adapt-card reveal">
+      <div class="adapt-name" style="color: var(--green)">Родіола</div>
+      <div class="adapt-origin">Норвегія · Альпи · Канада</div>
+      <p>Містить салідрозид, розавін і розарин — стимулюють ЦНС, підвищують концентрацію і знижують тривожність. Особливо ефективна при втомі й важкій роботі.</p>
+      <div class="dosage-row" style="margin-top:16px">
+        <span class="pill green">200–600 мг щодня</span>
+      </div>
+      <p class="brands" style="margin-top:12px">Бренди: <span>Solaray · NOW · Thorne</span></p>
+    </div>
+
+    <div class="adapt-card reveal">
+      <div class="adapt-name" style="color: var(--blue)">Елеутерокок</div>
+      <div class="adapt-origin">Корея · Японія · Китай</div>
+      <p>Містить елеутерозиди — нормалізують цукор в крові, забезпечують енергійність під час фізичної праці. Популярний серед спортсменів за витривалість.</p>
+      <div class="dosage-row" style="margin-top:16px">
+        <span class="pill">Перед тренуванням</span>
+        <span class="pill">Спрей або настоянка</span>
+      </div>
+    </div>
+
+    <div class="adapt-card reveal">
+      <div class="adapt-name" style="color: var(--yellow)">Женьшень</div>
+      <div class="adapt-origin">Корея · Китай · Сибір</div>
+      <p>Містить гінзенозиди — покращують використання кисню клітинами, знижують кортизол, стимулюють дофамін і серотонін. Енергія без кофеїну.</p>
+      <div class="dosage-row" style="margin-top:16px">
+        <span class="pill yellow">Корейський — найпотужніший</span>
+      </div>
+    </div>
+
+    <div class="adapt-card reveal">
+      <div class="adapt-name" style="color: var(--orange)">Cat's Claw</div>
+      <div class="adapt-origin">Перу · Амазонія</div>
+      <p>Стимулює фагоцитоз і Т-лімфоцити. Містить хінольну кислоту — антиоксидант, сильніший за вітамін С. Класичний засіб підтримки імунітету.</p>
+      <div class="dosage-row" style="margin-top:16px">
+        <span class="pill orange">500 мг/день · 2 міс → 1 міс відпочинок</span>
+      </div>
+      <p class="brands" style="margin-top:12px">Бренди: <span>NOW Cat's Claw 500mg</span></p>
+    </div>
+
+    <div class="adapt-card reveal">
+      <div class="adapt-name" style="color: #a78bfa">Вітекс</div>
+      <div class="adapt-origin">Жіноче здоров'я</div>
+      <p>Регулює пролактин через дофамін — знижує ПМС, нормалізує цикл. Також корисний чоловікам з низьким тестостероном (великий пролактин = мало тестостерону).</p>
+      <div class="dosage-row" style="margin-top:16px">
+        <span class="pill">400–1000 мг · 21 день → 7 відпочинок</span>
+      </div>
+      <p class="brands" style="margin-top:12px">Бренди: <span>Solaray Vitex 400mg</span></p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ======= TESTOSTERONE ======= -->
+<section id="testosterone" class="section">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Тестостерон</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Ashwagandha -->
+    <div class="card reveal">
+      <div class="card-symbol">KSM</div>
+      <div class="card-name">Ашваганда</div>
+      <div class="card-alt">Індійський женьшень · KSM-66</div>
+      <p class="card-desc">Дослідження у Піттсбурзі: збільшує синтез дофаміну на 27%, ацетилхоліну на 76%. Ланцюжок: ↑Тестостерон → ↑Дофамін → ↑Ацетилхолін.</p>
+      <ul class="effects">
+        <li>Знижує кортизол на 30% (порівнянно з гліцином)</li>
+        <li>Підвищує тестостерон і лібідо</li>
+        <li>Покращує якість і рухливість сперми</li>
+        <li>Підвищує фокус та мотивацію</li>
+        <li>Можна і жінкам (менші дози)</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">2 капсули перед сном</span>
+        <span class="pill green">40 днів → 20 днів відпочинок</span>
+      </div>
+      <p class="brands">Бренди: <span>MST Ashwagandha KSM-66</span></p>
+    </div>
+
+    <!-- Tongkat Ali -->
+    <div class="card reveal">
+      <div class="card-symbol">TA</div>
+      <div class="card-name">Тонгкат Алі</div>
+      <div class="card-alt">Longjack · Екстракт 200:1</div>
+      <p class="card-desc">Дослідження Talbott 2013: кортизол −16%, тестостерон +37% за 4 тижні. 500+ років у традиційній медицині Малайзії. Ефект відчувається за 1–2 тижні.</p>
+      <ul class="effects">
+        <li>Підвищує вільний тестостерон (знижує SHBG)</li>
+        <li>Кортизол −16%, тестостерон +37%</li>
+        <li>Покращує лібідо та сперматогенез</li>
+        <li>Підвищує дофамін та витривалість</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">200–400 мг/день</span>
+        <span class="pill green">Вранці з жирною їжею</span>
+        <span class="pill orange">4–6 тижнів → 2 тижні відпочинок</span>
+      </div>
+      <p class="brands">Обов'язково екстракт <strong>200:1</strong><br>Бренди: <span>Nutricost Tongkat Ali</span></p>
+    </div>
+
+    <!-- Shilajit -->
+    <div class="card reveal">
+      <div class="card-symbol">FvA</div>
+      <div class="card-name">Шиладжит</div>
+      <div class="card-alt">Мумійо · Фульвова кислота</div>
+      <p class="card-desc">Гірська смола зі скель Гімалаїв, Кавказу, Алтаю. Pandit 2016: вільний тестостерон +19% за 90 днів. Активує мітохондрії через фульвову кислоту.</p>
+      <ul class="effects">
+        <li>Вільний тестостерон +19% за 90 днів</li>
+        <li>Активація мітохондрій → більше АТФ</li>
+        <li>Захист нейронів від запалення</li>
+        <li>Доставка мікроелементів у клітини</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill red">200–500 мг/день</span>
+        <span class="pill green">Вранці з їжею</span>
+        <span class="pill orange">4–6 тижнів → 1–2 тижні відпочинок</span>
+      </div>
+      <p class="brands">⚠ Тільки очищений з сертифікатами COA!<br>Синергія: <span>+ Tongkat Ali + Цинк + Вітамін D</span><br>Бренди: <span>Nutricost Shilajit</span></p>
+    </div>
+
+    <!-- Tribulus -->
+    <div class="card reveal" style="border-color: rgba(230,48,48,0.3)">
+      <div class="card-symbol" style="color: var(--muted)">Trb</div>
+      <div class="card-name" style="color: #888">Трибулус</div>
+      <div class="card-alt">Скептицизм обов'язковий</div>
+      <p class="card-desc">Більшість ранніх досліджень виявилися купленими виробниками. Незалежні дослідження показують: на людях не працює для тестостерону. Стабільний ефект — лише у щурів.</p>
+      <ul class="effects">
+        <li style="color: #666">Тестостерон у людей — не підтверджено</li>
+        <li>Зниження запалення в м'язах — підтверджено</li>
+        <li style="color: #666">Вільний тестостерон — непослідовні результати</li>
+      </ul>
+      <div class="dosage-row">
+        <span class="pill" style="color: var(--muted)">Не рекомендовано як бустер T</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ======= FAQ ======= -->
+<section id="faq" class="section">
+  <div class="section-header reveal">
+    <span class="section-num">07</span>
+    <h2 class="section-title">FAQ</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="reveal">
+    <div class="faq-item">
+      <div class="faq-q">З якого віку можна приймати БАДи?</div>
+      <div class="faq-a">БАДи — це вітаміни, мінерали, амінокислоти і жири. Рекомендується з 18 років. Але вони також містяться в їжі, яку вживають усі — в тому числі і молодші.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Скільки БАДів можна приймати одночасно?</div>
+      <div class="faq-a">Залежить від того, які саме. Загально — не рекомендую випивати за раз більше 4–5 капсул. Розподіляйте прийоми по часу дня з урахуванням конкуренції за засвоєння.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Після БАДів відчуваю відкат — це нормально?</div>
+      <div class="faq-a">Так, і це нормально — особливо якщо дозування було високим. Головне — не бути психологічно залежним від добавок. Деякі люди бачать в них панацею, але БАДи лише створюють умови для вашої роботи над собою.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Чи навантажують БАДи печінку?</div>
+      <div class="faq-a">Деякі — так, деякі — ні. В будь-якому разі потрібні перерви від добавок. Окремі рослинні екстракти у великих дозах можуть давати навантаження. Тому цикли «прийом → відпочинок» — обов'язкові.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Як вибрати бренд?</div>
+      <div class="faq-a">На упаковці мають бути знаки GMP (Good Manufacturing Practice) та ISO — це головні стандарти сертифікації. Також хорошим знаком є NSF та FDA. Купувати рекомендовано на iHerb або в перевірених магазинах спортхарчування.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Як зберігати добавки?</div>
+      <div class="faq-a">При кімнатній температурі, у тіні, вдалі від вологи та прямих сонячних променів. Деякі пробіотики потребують холодильника — перевіряйте маркування.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Чи можна обійтися без них?</div>
+      <div class="faq-a">Так, але для цього потрібно дотримуватися багатьох факторів здорового способу життя: чиста вода, відсутність хронічного стресу, ранній відбій, багато руху і якісне харчування. Добавки допомагають заповнити прогалини там, де сучасне життя не дозволяє бути ідеальним.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<div class="section" style="padding-top: 0">
+  <div class="conclusion reveal">
+    <h2>БАДи<br>Працюють<br>Якщо Ти<br>Працюєш</h2>
+    <p>Жодна добавка не замінить тренування, сон і правильне харчування. Але правильно підібрані добавки створюють умови, при яких ти можеш вийти на новий рівень.</p>
+    <p class="tag">UPGRADE © Антон · Всі матеріали є ознайомлювальними</p>
+  </div>
+</div>
+
+<footer>
+  <strong>UPGRADE</strong> — Біохакінг · Спорт · Саморозвиток
+  &nbsp;|&nbsp; Матеріал ознайомлювальний &nbsp;|&nbsp; Консультуйтесь з лікарем
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
